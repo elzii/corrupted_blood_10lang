@@ -1,4 +1,3 @@
-# Corrupted Blood Simulator - Multi-Language Build Pipeline
 .PHONY: all c golang bash cpp rust python bun swift objc perl nuitka clean tidy
 
 all: c golang bash cpp rust python bun swift objc perl tidy
@@ -59,14 +58,7 @@ bash:
 	chmod +x corrupted_blood.sh
 	@echo "    Run: ./corrupted_blood.sh\n"
 
-# === Experimental / Native Python ===
-
-# Note: Not included in 'all'. Requires 'pip install nuitka'
-# 	 --lto=yes 
-# 	 --main corrupted_blood.py 
-# 	 --clang
-# 	 --macos-create-app-bundle 
-# /opt/homebrew/Cellar/python@3.11/3.11.11/bin/python3.11 -m nuitka 
+# === Bytecompiling / Other Systems === 
 nuitka:
 	@echo "==> [Python/Nuitka] Translating to C and compiling with Clang..."
 	@echo "    (This will take a minute. It is building a completely standalone payload.)"
@@ -80,18 +72,7 @@ nuitka:
 	rm -rf corrupted_blood.build corrupted_blood.dist corrupted_blood.onefile-build
 	@echo "==> Done. Run with: ./corrupted_blood_nuitka\n"
 
-# nuitka:
-# 	@echo "==> [Python/Nuitka] Building macOS App Bundle..."
-# 	python3.13 -m nuitka \
-# 		--standalone \
-# 		--macos-create-app-bundle \
-# 		--clang \
-# 		--lto=yes \
-# 		corrupted_blood.py
-# 	@echo "==> Done. Executable is located inside corrupted_blood.app/Contents/MacOS/"
-
-# === Housekeeping ===
-
+# === Cleanup ===
 clean:
 	@echo "==> Cleaning up build artifacts..."
 	rm -fv corrupted_blood_c corrupted_blood_cpp corrupted_blood_rust corrupted_blood_swift corrupted_blood_objc corrupted_blood_go corrupted_blood_bun corrupted_blood_nuitka
@@ -100,7 +81,8 @@ clean:
 	rm -rfv *.bun-build
 	@echo "==> Clean complete."
 
+# == Tidy ===
 tidy:
 	@echo "Removing artifacts..."
-	rm -rfv *.bun-build
+	rm -rfv ./*.bun-build
 
