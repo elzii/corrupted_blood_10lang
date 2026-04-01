@@ -1,5 +1,5 @@
 # Corrupted Blood Simulator - Multi-Language Build Pipeline
-.PHONY: all c golang bash cpp rust python bun swift objc perl clean
+.PHONY: all c golang bash cpp rust python bun swift objc perl nuitka clean tidy
 
 all: c golang bash cpp rust python bun swift objc perl tidy
 
